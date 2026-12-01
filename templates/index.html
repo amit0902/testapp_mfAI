@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manufacturing Asset Intelligence | Extruder Maintenance</title>
+<style>
+:root{--bg:#0a111a;--panel:#121e2b;--panel2:#172637;--line:#293d50;--text:#e8f0f7;--muted:#91a5b9;--cyan:#42c5d6;--green:#55d6a0;--amber:#f2bd61;--red:#ff7580}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#1b4054 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{height:68px;padding:0 28px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:#0b1520eF;position:sticky;top:0;z-index:3}.brand{font-weight:750;letter-spacing:.3px;display:flex;gap:11px;align-items:center}.logo{width:35px;height:35px;border-radius:9px;background:linear-gradient(135deg,#49d5df,#267aa1);display:grid;place-items:center;color:#06131b;font-weight:900;font-size:19px}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;letter-spacing:1.1px}.headright{font-size:11px;color:var(--muted)}main{max-width:1420px;margin:auto;padding:25px 28px 40px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.intro h1{font-size:25px;margin:5px 0}.intro p{margin:0;color:var(--muted)}.pill{border:1px solid #28634f;background:#102e28;color:#82e0b8;border-radius:20px;padding:7px 12px;font-size:11px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr);gap:16px}.panel{background:linear-gradient(155deg,#142231,#101a26);border:1px solid var(--line);border-radius:12px;overflow:hidden}.ph{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.ph b{font-size:12px;letter-spacing:.4px}.ph span{font-size:10px;color:var(--muted)}.pb{padding:16px}.field{margin-bottom:13px}.field label{display:block;color:#a6b8c9;font-size:10px;font-weight:700;letter-spacing:.7px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#0b1621;border:1px solid #30475c;color:var(--text);border-radius:7px;padding:10px 11px;font:inherit;font-size:12px;outline:none}.field textarea{min-height:78px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.helper{color:#8297aa;font-size:10px;margin-top:5px}.btn{border:1px solid #395167;background:#1b2b3b;color:#e4edf5;padding:10px 14px;border-radius:7px;font-weight:700;font-size:11px;cursor:pointer}.btn.primary{border:0;background:linear-gradient(135deg,#32c1d0,#2585a5);color:#04151b}.btn:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.quick{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 14px}.quick button{background:#182a3a;border:1px solid #31475b;color:#b9ccdc;border-radius:20px;padding:6px 9px;font-size:10px;cursor:pointer}.right{display:grid;gap:16px;align-content:start}.asset{display:flex;align-items:center;gap:12px}.asseticon{width:43px;height:43px;background:#1d3949;border-radius:9px;display:grid;place-items:center;font-size:22px}.asset strong{font-size:13px}.asset small{display:block;color:var(--muted);font-size:10px}.assetmeta{margin-left:auto;text-align:right;color:var(--green);font-size:11px}.agent{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #26394a}.agent:last-child{border:0}.num{width:25px;height:25px;border-radius:7px;background:#20394b;color:var(--cyan);display:grid;place-items:center;font-size:10px;font-weight:800}.agent b{font-size:11px}.agent p{margin:2px 0;color:var(--muted);font-size:10px}.agentstatus{margin-left:auto;color:var(--muted);font-size:10px}.result{margin-top:16px}.resultbody{padding:16px}.empty{min-height:125px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:11px}.empty strong{display:block;color:#d7e3ec;margin-bottom:4px}.resultbody h3{font-size:12px;margin:15px 0 5px;color:#f0f6fb}.resultbody p,.resultbody li{font-size:11px;color:#c2d0dc}.resultbody ul{padding-left:18px;margin:5px 0}.resultbody li{margin:5px 0}.priority{padding:9px 11px;border-left:3px solid var(--amber);background:#2a251b;border-radius:0 6px 6px 0;font-size:11px}.gridstats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}.stat{background:#0d1924;border:1px solid #263a4c;border-radius:7px;padding:10px}.stat small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase}.stat b{display:block;font-size:15px;margin-top:3px}.foot{color:#71879b;font-size:10px;margin-top:18px}.error{color:#ff9ba3;background:#321e25;border:1px solid #66313a;padding:10px;border-radius:7px;font-size:11px}.success{color:#9be6c4}.hidden{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}}@media(max-width:520px){header{padding:0 14px}main{padding:18px 13px}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">M</div><div>MANUFACTURING ASSET INTELLIGENCE<small>GROQ-POWERED MAINTENANCE REASONING</small></div></div><div class="headright">● GROQ BACKEND · EXTRUSION ASSET WORKSPACE</div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">Maintenance intelligence / extrusion line</div><h1>Extruder Preventive Maintenance Assistant</h1><p>Enter a visual defect observed by an inspector and evaluate the LLM's maintenance reasoning.</p></div><div class="pill">● Manual defect input enabled</div></div>
+<div class="layout">
+<section class="panel">
+<div class="ph"><b>INSPECTION OBSERVATION</b><span>MANUAL INPUT</span></div>
+<div class="pb">
+<div class="two">
+ <div class="field"><label>ASSET / EQUIPMENT</label><select id="asset"><option>Extruder drive motor</option><option>Extruder gearbox</option><option>Extruder barrel and heating zones</option><option>Screw and screw tip</option><option>Thrust bearing assembly</option><option>Cooling fan / blower</option><option>Die head and adapter</option><option>Feed throat / hopper</option></select></div>
+ <div class="field"><label>INSPECTION LOCATION</label><select id="location"><option>Drive-end motor housing</option><option>Gearbox casing</option><option>Barrel heating zone</option><option>Barrel surface / insulation</option><option>Screw and coupling area</option><option>Thrust bearing housing</option><option>Die head / adapter</option><option>Cooling system</option></select></div>
+</div>
+<div class="field"><label>OBSERVED DEFECT</label>
+<div class="quick"><button type="button" data-defect="Oil leakage around gearbox or bearing housing">Oil leakage</button><button type="button" data-defect="Crack-like indication on extruder barrel or structural support">Crack indication</button><button type="button" data-defect="Abnormal discoloration or heat marks on motor or barrel surface">Discoloration / heat marks</button><button type="button" data-defect="Corrosion on extruder frame or exposed equipment surface">Corrosion</button><button type="button" data-defect="Surface wear or scoring near coupling or rotating assembly">Surface wear</button><button type="button" data-defect="Loose, damaged or deteriorated insulation around heating zone">Insulation damage</button></div>
+<textarea id="defect" placeholder="Describe exactly what the inspector or camera observed. Example: dark oil residue visible below the gearbox output shaft seal."></textarea>
+<div class="helper">Describe visible evidence only. Avoid entering a presumed root cause as if it were confirmed.</div>
+</div>
+<div class="two">
+ <div class="field"><label>OBSERVED SEVERITY (INITIAL)</label><select id="severity"><option>Not assessed</option><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></div>
+ <div class="field"><label>OPERATING STATE</label><select id="operating"><option>Running under normal load</option><option>Running under high load</option><option>Idle / standby</option><option>During startup / shutdown</option><option>Equipment stopped</option><option>Unknown</option></select></div>
+</div>
+<div class="two">
+ <div class="field"><label>PRODUCTION IMPACT IF ASSET FAILS</label><select id="impact"><option>High – line stoppage likely</option><option>Medium – reduced throughput</option><option>Low – redundant capacity available</option><option>Unknown</option></select></div>
+ <div class="field"><label>ADDITIONAL CONTEXT (OPTIONAL)</label><input id="context" placeholder="e.g. Recent maintenance, unusual noise, temperature"></div>
+</div>
+<div class="actions"><button class="btn primary" id="analyse">Generate maintenance recommendations →</button><button class="btn" id="reset">Reset inputs</button></div>
+<div class="helper" style="margin-top:9px">The form sends text observations to your Flask backend. No camera or CV model is required for this evaluation phase.</div>
+</div></section>
+<div class="right">
+<section class="panel"><div class="ph"><b>SELECTED ASSET PROFILE</b><span>INITIAL SCOPE</span></div><div class="pb"><div class="asset"><div class="asseticon">⚙</div><div><strong id="assetTitle">Extruder drive motor</strong><small>Extrusion line · Rotating / process equipment</small></div><div class="assetmeta">HIGH<br><small style="color:var(--muted)">Criticality</small></div></div><div class="gridstats"><div class="stat"><small>Domain</small><b>Extrusion</b></div><div class="stat"><small>Input</small><b>Manual</b></div><div class="stat"><small>LLM</small><b>Groq</b></div></div></div></section>
+<section class="panel"><div class="ph"><b>LLM REASONING PIPELINE</b><span id="pipelineState">READY</span></div><div class="pb">
+<div class="agent"><div class="num">01</div><div><b>Defect interpretation</b><p>Separate visual evidence from assumptions</p></div><span class="agentstatus" id="s1">Ready</span></div>
+<div class="agent"><div class="num">02</div><div><b>Failure-mode reasoning</b><p>Generate plausible causes and validation checks</p></div><span class="agentstatus" id="s2">Ready</span></div>
+<div class="agent"><div class="num">03</div><div><b>Maintenance planning</b><p>Recommend preventive actions and monitoring</p></div><span class="agentstatus" id="s3">Ready</span></div>
+<div class="agent"><div class="num">04</div><div><b>Risk and business impact</b><p>Prioritize based on evidence and production context</p></div><span class="agentstatus" id="s4">Ready</span></div>
+</div></section>
+</div></div>
+<section class="panel result"><div class="ph"><b>LLM PREVENTIVE MAINTENANCE RESPONSE</b><span id="modelLabel">AWAITING REQUEST</span></div><div class="resultbody" id="result"><div class="empty"><div><strong>No maintenance analysis generated</strong>Enter a defect observation and select Generate maintenance recommendations.</div></div></div></section>
+<div class="foot">Prototype for evaluating LLM maintenance reasoning. Recommendations are advisory and must be verified against OEM manuals, site procedures and qualified engineering judgement. The LLM must not authorize continued operation or shutdown.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('asset').addEventListener('change',()=> $('assetTitle').textContent=$('asset').value);
+document.querySelectorAll('[data-defect]').forEach(b=>b.addEventListener('click',()=>{$('defect').value=b.dataset.defect;}));
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setStep(i,t){$('s'+i).textContent=t}
+function resetSteps(){for(let i=1;i<=4;i++)setStep(i,'Ready')}
+$('reset').onclick=()=>{$('defect').value='';$('severity').selectedIndex=0;$('operating').selectedIndex=0;$('impact').selectedIndex=0;$('context').value='';$('result').innerHTML='<div class="empty"><div><strong>Inputs reset</strong>Enter a defect observation to start a new analysis.</div></div>';$('modelLabel').textContent='AWAITING REQUEST';$('pipelineState').textContent='READY';resetSteps()};
+$('analyse').onclick=async()=>{
+ const defect=$('defect').value.trim();if(!defect){alert('Please enter the observed defect.');return}
+ const payload={asset:$('asset').value,location:$('location').value,defect,severity:$('severity').value,operating_state:$('operating').value,production_impact:$('impact').value,additional_context:$('context').value.trim()};
+ $('analyse').disabled=true;$('analyse').textContent='Generating…';$('pipelineState').textContent='RUNNING';$('modelLabel').textContent='GROQ REQUEST IN PROGRESS';$('result').innerHTML='<div class="empty"><div><strong>Groq is reasoning over the inspection context…</strong>Generating failure hypotheses, verification steps and preventive actions.</div></div>';resetSteps();
+ try{
+  setStep(1,'Running');setStep(2,'Queued');setStep(3,'Queued');setStep(4,'Queued');
+  const response=await fetch('/api/maintenance-agent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'Backend request failed');
+  setStep(1,'Complete');setStep(2,'Complete');setStep(3,'Complete');setStep(4,'Complete');$('pipelineState').textContent='COMPLETE';$('modelLabel').textContent='GROQ · '+(data.model||'MODEL');
+  const sections=[
+   ['Executive assessment',data.executive_assessment],
+   ['What is known vs. uncertain',data.evidence_and_uncertainty],
+   ['Potential failure mechanisms',data.potential_failure_mechanisms],
+   ['Recommended verification / inspection',data.verification_steps],
+   ['Preventive maintenance actions',data.preventive_actions],
+   ['Risk and operational impact',data.risk_and_operational_impact],
+   ['Monitoring strategy',data.monitoring_strategy],
+   ['Business value',data.business_value]
+  ];
+  let out=`<div class="priority"><b>Recommended priority: ${escapeHtml(data.priority||'REVIEW')}</b> · Confidence: ${escapeHtml(data.confidence_level||'Not stated')}<br>${escapeHtml(data.priority_rationale||'')}</div>`;
+  for(const [title,value] of sections){if(!value)continue;out+=`<h3>${escapeHtml(title)}</h3>`;if(Array.isArray(value))out+='<ul>'+value.map(v=>`<li>${escapeHtml(v)}</li>`).join('')+'</ul>';else out+=`<p>${escapeHtml(value)}</p>`}
+  if(data.critical_safety_note)out+=`<div class="error">${escapeHtml(data.critical_safety_note)}</div>`;
+  out+=`<p class="helper">Model: ${escapeHtml(data.model||'Groq')} · Generated: ${escapeHtml(new Date().toLocaleString())}</p>`;
+  $('result').innerHTML=out;
+ }catch(err){$('pipelineState').textContent='ERROR';$('modelLabel').textContent='REQUEST FAILED';$('result').innerHTML=`<div class="error"><b>Unable to generate recommendations</b><br>${escapeHtml(err.message)}<br><br>Check that the Flask server is running, GROQ_API_KEY is configured, and the selected model is available.</div>`}
+ finally{$('analyse').disabled=false;$('analyse').textContent='Generate maintenance recommendations →'}
+};
+</script>
+</body></html>
